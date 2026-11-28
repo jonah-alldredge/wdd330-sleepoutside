@@ -13,16 +13,16 @@ loadHeaderFooter();
 // async function renderProducts() {
 //   const dataList = await insertData();
 //   dataList.forEach(product => {
-//     const li = createProductDetails(product);
+//     const li = listing.renderLists(product);
 //     ul.insertAdjacentHTML('beforeend', li)
 //   });
 // }
 
-// async function insertData() {
-//   const products = await this.getData;
-//   // setLocalStorage('products', products);
-//   return products;
-// }
+async function insertData() {
+  const products = await dataSource.getData(category);
+  // setLocalStorage('products', products);
+  return products;
+}
 
 
 

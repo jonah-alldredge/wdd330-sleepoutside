@@ -1,4 +1,4 @@
-import { getLocalStorage, setLocalStorage,  loadHeaderFooter} from './utils.mjs';
+import { getLocalStorage, setLocalStorage,  loadHeaderFooter, calculateFinalPrice} from './utils.mjs';
 
 const textTotal = document.querySelector('.p-cart-total');
 const showTotal = document.querySelector('.cart-total');
@@ -35,24 +35,26 @@ function cartItemTemplate(item) {
     <h2 class="card__name">${item.Name}</h2>
   </a>
   <p class="cart-card__color">${item.Colors[0].ColorName}</p>
-  <p class="cart-card__quantity">qty: 1</p>
-  <p class="cart-card__price">$${item.FinalPrice}</p>
+  <p class="cart-card__quantity">qty: ${item.quantity}</p>
+  <p class="cart-card__price">$${calculateFinalPrice(item)}</p>
   <button class ='deleteButton'>❌</button>
 </li>`;
   return newItem;
 }
 
 function removeItem(cartItems, index) {
-  const cartTotal = cartItems.reduce(
-    (sum, item) => sum + item.FinalPrice * (item.quantity || 1),
-    0
-  );
-  cartItems.splice(index, 1);
-  setLocalStorage('so-cart', cartItems);
-  setLocalStorage('cart-total', cartTotal);
-  const htmlItems = cartItems.map((item) => cartItemTemplate(item));
-  document.querySelector('.product-list').innerHTML = htmlItems.join('');
-  renderCartContents();
+  if (cartItems[index].quantity > 1) {
+    cartItems[index].quantity -= 1;
+    console.log('subtracting item')
+    setLocalStorage('so-cart', cartItems);
+    renderCartContents();
+  } else {
+    cartItems.splice(index, 1);
+    setLocalStorage('so-cart', cartItems);
+    const htmlItems = cartItems.map((item) => cartItemTemplate(item));
+    document.querySelector('.product-list').innerHTML = htmlItems.join('');
+    renderCartContents();
+  }
 }
 
 function cartTotalFunction(cartItems) {

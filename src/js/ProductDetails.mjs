@@ -1,4 +1,4 @@
-import { getLocalStorage, setLocalStorage } from "./utils.mjs";
+import { getLocalStorage, setLocalStorage, calculateFinalPrice } from "./utils.mjs";
 
 export default class ProductDetails {
   constructor(productId, dataSource) {
@@ -52,7 +52,7 @@ function productDetailsTemplate(product) {
   productImage.src = product.Images.PrimaryLarge;
   productImage.alt = product.NameWithoutBrand;
 
-  document.querySelector('.product-card__price').textContent = product.FinalPrice;
+  document.querySelector('.product-card__price').textContent = calculateFinalPrice(product);
   document.querySelector('.product__color').textContent = product.Colors[0].ColorName;
   document.querySelector('.product__description').innerHTML = product.DescriptionHtmlSimple;
 

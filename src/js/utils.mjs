@@ -60,6 +60,14 @@ export async function loadHeaderFooter() {
   renderWithTemplate(footerTemplate, footerElement);
 }
 
+export function calculateFinalPrice(item) {
+  if (item.quantity > 1) {
+    return (item.FinalPrice * item.quantity).toFixed(2);
+  } else {
+    return item.FinalPrice;
+  }
+}
+
 export function alertMessage(message, scroll = true) {
   const alert = document.createElement("div");
   alert.className = "alert";

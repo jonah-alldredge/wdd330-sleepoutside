@@ -18,7 +18,7 @@ function packageItems(items) {
       id: item.Id,
       price: item.FinalPrice,
       name: item.Name,
-      quantity: 1,
+      quantity: item.quantity,
   }));
 }
 
@@ -40,15 +40,19 @@ export default class CheckoutProcess {
   }
 
   calculateItemSummary() {
-    const subtotal = this.list.reduce(
-      (sum, item) => sum + Number(item.FinalPrice || 0),
-      0,
+    const itemCount = this.list.reduce(
+      (sum, item) => sum + Number(item.quantity || 1),
+      0
     );
-    this.itemTotal = subtotal.toFixed(2);
+    this.itemTotal = this.list.reduce(
+      (sum, item) =>
+        sum + Number(item.FinalPrice || 0) * (Number(item.quantity) || 1),
+      0
+    );
     document.querySelector(`${this.outputSelector} #num-items`).textContent =
-      this.list.length;
+      itemCount;
     document.querySelector(`${this.outputSelector} #cartTotal`).textContent =
-      `$${this.itemTotal}`;
+      `$${this.itemTotal.toFixed(2)}`;
   }
 
   calculateOrderTotal() {
