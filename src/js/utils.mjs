@@ -42,6 +42,14 @@ export async function loadTemplate(path) {
   return template;
 }
 
+export function calculateFinalPrice(item) {
+  if (item.quantity > 1) {
+    return item.FinalPrice * item.quantity;
+  } else {
+    return item.FinalPrice;
+  }
+}
+
 export async function loadHeaderFooter() {
   const headerTemplate = await loadTemplate('../partials/header.html');
   const headerElement = document.querySelector('#header');

@@ -1,4 +1,4 @@
-import { getLocalStorage, setLocalStorage } from "./utils.mjs";
+import { getLocalStorage, setLocalStorage, calculateFinalPrice } from "./utils.mjs";
 
 export default class ProductDetails {
   constructor(productId, dataSource) {
@@ -13,9 +13,17 @@ async init() {
   document.getElementById('addToCart').addEventListener('click', () => this.addProductToCart(this.product));
 }
 
-  addProductToCart(product) {
+  addProductToCart() {
     const products = getLocalStorage('so-cart') || []; // get products array, if null makes a new one
-    products.push(this.product);
+    const existingProduct = products.find(
+      (product) => product.Id === this.product.Id
+    );
+    if (existingProduct) {
+      existingProduct.quantity = (existingProduct.quantity || 1) + 1;
+    } else {
+      this.product.quantity = 1;
+      products.push(this.product);
+    }
     setLocalStorage('so-cart', products);
   }
 
@@ -33,7 +41,7 @@ function productDetailsTemplate(product) {
   productImage.src = product.Image;
   productImage.alt = product.NameWithoutBrand;
 
-  document.querySelector('.product-card__price').textContent = product.FinalPrice;
+  document.querySelector('.product-card__price').textContent = calculateFinalPrice(product);
   document.querySelector('.product__color').textContent = product.Colors[0].ColorName;
   document.querySelector('.product__description').innerHTML = product.DescriptionHtmlSimple;
 
